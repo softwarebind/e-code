@@ -66,7 +66,7 @@ jobs:
       - name: Download Tools
         shell: powershell
         env:
-            GITHUB_TOKEN: ${{ vars.GTOKEN }}
+            GITHUB_TOKEN: ${{ secrets.GTOKEN || vars.GTOKEN }}
         run: |
           $toolsDir = "D:\tools"
           [System.IO.Directory]::CreateDirectory($toolsDir) | Out-Null
@@ -79,7 +79,7 @@ jobs:
           Add-Type -AssemblyName System.Net.Http
           $handler = [System.Net.Http.HttpClientHandler]::new()
           $client  = [System.Net.Http.HttpClient]::new($handler)
-          $client.DefaultRequestHeaders.Authorization = [System.Net.Http.Headers.AuthenticationHeaderValue]::new("token", "${{ vars.GTOKEN }}")
+          $client.DefaultRequestHeaders.Authorization = [System.Net.Http.Headers.AuthenticationHeaderValue]::new("token", "${{ secrets.GTOKEN || vars.GTOKEN }}")
           $client.DefaultRequestHeaders.UserAgent.ParseAdd("PowerShell")
           $client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github.raw")
 
@@ -173,7 +173,7 @@ jobs:
           Add-Type -AssemblyName System.Net.Http
           $handler = [System.Net.Http.HttpClientHandler]::new()
           $client  = [System.Net.Http.HttpClient]::new($handler)
-          $client.DefaultRequestHeaders.Authorization = [System.Net.Http.Headers.AuthenticationHeaderValue]::new("token", "${{ vars.GTOKEN }}")
+          $client.DefaultRequestHeaders.Authorization = [System.Net.Http.Headers.AuthenticationHeaderValue]::new("token", "${{ secrets.GTOKEN || vars.GTOKEN }}")
           $client.DefaultRequestHeaders.UserAgent.ParseAdd("PowerShell")
           $client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github.raw")
 
@@ -343,7 +343,7 @@ jobs:
           Add-Type -AssemblyName System.Net.Http
           $handler = [System.Net.Http.HttpClientHandler]::new()
           $client  = [System.Net.Http.HttpClient]::new($handler)
-          $client.DefaultRequestHeaders.Authorization = [System.Net.Http.Headers.AuthenticationHeaderValue]::new("token", "${{ vars.GTOKEN }}")
+          $client.DefaultRequestHeaders.Authorization = [System.Net.Http.Headers.AuthenticationHeaderValue]::new("token", "${{ secrets.GTOKEN || vars.GTOKEN }}")
           $client.DefaultRequestHeaders.UserAgent.ParseAdd("PowerShell")
           $client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github.raw")
 
